@@ -26,8 +26,7 @@ All original files remain unchanged. This document maps the artwork by what is v
 | `nova/idle_grid_v2.png` | Fizzgig 8-frame performance/pose strip, not a confirmed idle loop. |
 | `fizzgig/idle_grid.png` | Nova 8-frame idle-like strip. |
 | `fizzgig/singLEFT.png` | Nova 8-frame sequence; potential Nova LEFT candidate, but direction must be validated frame-by-frame. |
-| `other/sheet_00.png` | One large static illustration showing both characters; not an animation grid. |
-| `other/sheet_01.png`, `other/sheet_04.png` | Not yet visually audited; do not use as animation frames until checked. |
+| `other/sheet_00.png`, `other/sheet_01.png`, `other/sheet_04.png` | Exact duplicate copies (same Git blob SHA); one large static illustration showing both characters, not animation grids. |
 
 ## Current usable coverage
 
