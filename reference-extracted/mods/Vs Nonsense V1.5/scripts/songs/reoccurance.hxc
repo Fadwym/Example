@@ -1,0 +1,88 @@
+import funkin.play.song.Song;
+import funkin.modding.module.Module;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.PlayStatePlaylist;
+import funkin.play.PlayState;
+import funkin.graphics.FunkinSprite;
+import funkin.play.cutscene.VideoCutscene;
+import flixel.tweens.FlxTween;
+import funkin.save.Save;
+
+//import funkin.assets.Paths as PreloadPath;
+
+class ReoccuranceSong extends Song {
+  var nonsenseModule:Module;
+
+  var playedVidCutscene:Bool = false;
+
+  /*public override function queryAssets(type:AssetType):Array<AssetPath>
+  {
+    var results = super.queryAssets(type);
+
+    switch (type)
+    {
+      case "VIDEO":
+        results = results.concat([PreloadPath.video('videos/videos/reoccurance', 'mp4')]);
+      default:
+        // nothing
+    }
+
+    return results;
+  }*/
+
+  function new() {
+    super('reoccurance');
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+    if (PlayStatePlaylist.isStoryMode){
+      nonsenseModule = ModuleHandler.getModule('nonsense-module');
+      nonsenseModule.scriptCall('clearFailedSongs');
+    }
+    playedVidCutscene = false;
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void {
+		super.onCountdownStart(event);
+
+    if (!PlayStatePlaylist.isStoryMode){
+      playedVidCutscene = true;
+    }
+
+    trace(playedVidCutscene);
+
+    if (!playedVidCutscene) {
+      trace('Pausing countdown to play a video cutscene (`darnell`)');
+
+      playedVidCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      startVideo();
+
+      //PlayState.instance.startCountdown();
+    }
+  }
+
+  function startVideo() {
+    VideoCutscene.play(Paths.videos(this.id));
+  }
+
+  public function listDifficulties(variationId:String, variationIds:Array<String>, showLocked:Bool):Array<String> {
+    var hasBeatenWeekNH:Bool = (Save.instance.hasBeatenSong(this.id));
+		if (showLocked || hasBeatenWeekNH) {
+			return super.listDifficulties(variationId, variationIds);
+		}
+
+		// Hide all difficulties if the player has not beaten the week.
+		return [];
+	}
+  function onSongEnd(event:ScriptEvent):Void {
+    if (PlayStatePlaylist.isStoryMode && nonsenseModule.scriptCall('skillCheckCalculation') == 0){
+      nonsenseModule.scriptCall('addFailedSong', [this.songName]);
+      trace(nonsenseModule.scriptCall('getFailedSongs'));
+    }
+  }
+}
