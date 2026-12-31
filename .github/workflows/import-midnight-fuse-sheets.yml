@@ -2,6 +2,9 @@ name: Import Midnight Fuse animation sheets
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-midnight-fuse-sheets.yml'
 
 permissions:
   contents: write
