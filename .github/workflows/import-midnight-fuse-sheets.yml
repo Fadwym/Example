@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - '.github/workflows/import-midnight-fuse-sheets.yml'
+      - 'IMPORT-MIDNIGHT-FUSE-SHEETS.txt'
 
 permissions:
   contents: write
