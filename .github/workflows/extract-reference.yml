@@ -2,6 +2,9 @@ name: Extract reference mod into repository
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/extract-reference.yml'
 
 permissions:
   contents: write
