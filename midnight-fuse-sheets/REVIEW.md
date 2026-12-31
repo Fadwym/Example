@@ -21,7 +21,7 @@ All original files remain unchanged. This document maps the artwork by what is v
 
 | Source file | What it actually contains |
 |---|---|
-| `nova/singLEFT.png` | Fizzgig four-direction contact sheet labelled LEFT/DOWN/UP/RIGHT; one pose per direction, not an animation sequence. |
+| `nova/singLEFT.png` | Nova four-direction contact sheet labelled LEFT/DOWN/UP/RIGHT; one pose per direction, not an animation sequence. |
 | `nova/singDOWN.png` | Fizzgig four-direction contact sheet labelled LEFT/DOWN/UP/RIGHT; one pose per direction, not an animation sequence. |
 | `nova/idle_grid_v2.png` | Fizzgig 8-frame performance/pose strip, not a confirmed idle loop. |
 | `fizzgig/idle_grid.png` | Nova 8-frame idle-like strip. |
